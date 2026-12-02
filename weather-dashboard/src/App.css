@@ -1,0 +1,161 @@
+/* Base: dark background and full height page */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+/* Main container centered with a max width */
+.dashboard {
+  width: min(960px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+/* Top bar: location on the left, status on the right */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.label,
+.weather-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.status {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+}
+
+/* Current conditions card: summary on the left, metrics on the right */
+.current-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.3);
+}
+
+.current-card h2 {
+  margin: 0.25rem 0;
+  font-size: 3.5rem;
+  color: #38bdf8;
+}
+
+.summary {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+/* Metrics: a small 2 by 2 grid of details */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background: #0f172a;
+  border-radius: 10px;
+}
+
+.metrics span,
+.forecast-card span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.metrics strong {
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* Section title for the upcoming forecasts */
+.section-heading h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.section-heading p {
+  margin: 0.25rem 0 1rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Forecast grid: as many columns as fit, each at least 180px wide */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+}
+
+.forecast-card strong {
+  font-size: 1.75rem;
+  color: #f97316;
+}
+
+.forecast-card p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+/* Error message shown when a request fails */
+.error-message {
+  padding: 1rem;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #ef4444;
+  border-radius: 10px;
+}
+
+/* Small screens: stack the current card in one column */
+@media (max-width: 640px) {
+  .current-card {
+    grid-template-columns: 1fr;
+  }
+
+  .current-card h2 {
+    font-size: 2.75rem;
+  }
+}
